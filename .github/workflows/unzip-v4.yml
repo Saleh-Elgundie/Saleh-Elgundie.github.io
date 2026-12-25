@@ -1,0 +1,36 @@
+name: Unzip v4 temporary
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack v4 to root
+        run: |
+          set -e
+          rm -rf /tmp/v4 && mkdir -p /tmp/v4
+          unzip -q -o salehelgundi-github-pages-v4.zip -d /tmp/v4
+          src=/tmp/v4
+          if [ ! -f "$src/index.html" ]; then
+            count=$(find "$src" -mindepth 1 -maxdepth 1 -type d ! -name __MACOSX | wc -l)
+            files=$(find "$src" -mindepth 1 -maxdepth 1 -type f | wc -l)
+            if [ "$count" -eq 1 ] && [ "$files" -eq 0 ]; then src=$(find "$src" -mindepth 1 -maxdepth 1 -type d ! -name __MACOSX); fi
+          fi
+          echo "Source: $src"
+          ls -la "$src"
+          rsync -a --exclude='.github/' --exclude='__MACOSX/' --exclude='salehelgundi-github-pages-v4.zip' "$src"/ ./
+          rm -f salehelgundi-github-pages-v4.zip .github/workflows/unzip-v4.yml
+          rmdir .github/workflows .github 2>/dev/null || true
+      - name: Commit unpacked site
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Publish v4 site"
+          git push
