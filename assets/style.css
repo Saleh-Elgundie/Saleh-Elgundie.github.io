@@ -495,3 +495,78 @@ html[data-theme="dark"] .btn-outline{color:#fff}
 .download-box div{flex:1;min-width:220px}
 .download-btn{background:linear-gradient(135deg,var(--gold),var(--gold-2));color:#14263F!important;font-weight:900;padding:13px 24px;border-radius:999px;text-decoration:none;white-space:nowrap}
 .download-btn:hover{filter:brightness(1.07)}
+
+/* ---------- Hero v5: balanced portrait ---------- */
+.hero-v5 .container{padding-block:64px 104px}
+.hero-v5 .hero-grid{grid-template-columns:minmax(0,1.12fr) minmax(300px,.88fr);
+  grid-template-areas:"intro portrait" "body portrait";gap:26px 72px;align-items:center}
+.hero-intro{grid-area:intro;align-self:end}
+.hero-body{grid-area:body;align-self:start}
+.hero-v5 h1{font-size:clamp(40px,4.6vw,58px);line-height:1.28;margin:22px 0 2px}
+.hero-v5 .hero-en{font-size:clamp(17px,2vw,20px);margin:0;color:#fff;font-weight:700;letter-spacing:.04em}
+.hero-en-sub{color:var(--gold-2);font-size:13.5px;font-weight:600;letter-spacing:.14em;
+  text-transform:uppercase;margin:5px 0 0;text-align:right}
+.hero-v5 .hero-tag{font-size:clamp(16.5px,1.8vw,19px);line-height:1.95;margin:0 0 28px;max-width:600px}
+.hero-v5 .hero-actions .btn{min-width:205px}
+.hero-v5 .hero-creds{margin-top:26px;align-items:center}
+.hero-v5 .hero-creds a{color:var(--gold-2);font-weight:800;font-size:14px}
+.hero-v5 .hero-creds a:hover{color:#fff}
+.hero-v5 .hero-portrait{grid-area:portrait;max-width:372px;justify-self:center}
+.hero-v5 .hero-portrait::before{display:none}
+.hero-ring{position:absolute;inset:-16px;border:1.5px solid rgba(227,199,102,.55);
+  border-radius:196px 196px 30px 30px;z-index:0;pointer-events:none}
+.hero-v5 .hero-portrait img{aspect-ratio:4/5;object-position:center 18%;
+  border-radius:184px 184px 26px 26px;border:2px solid rgba(227,199,102,.9);
+  box-shadow:0 34px 70px rgba(0,0,0,.5)}
+.hero-v5 .hero-portrait figcaption{margin:-30px 34px 0;padding:12px 18px;border-radius:16px}
+.hero-v5 .hero-portrait figcaption span{display:block;margin-top:1px}
+
+/* ---------- Activities carousel (v5) ---------- */
+.carousel{position:relative;min-width:0}
+.car-viewport{overflow:hidden;border-radius:26px;border:1px solid rgba(201,162,39,.5);
+  box-shadow:var(--shadow);background:var(--navy)}
+.car-track{display:flex;transition:transform .65s cubic-bezier(.22,.8,.28,1)}
+.car-slide{flex:0 0 100%;margin:0;position:relative;min-width:0}
+.car-slide img{width:100%;aspect-ratio:16/10.5;object-fit:cover;display:block}
+.car-slide figcaption{position:absolute;inset-inline:0;bottom:0;padding:44px 24px 20px;color:#fff;
+  background:linear-gradient(to top,rgba(5,17,32,.92),rgba(5,17,32,.55) 55%,transparent);
+  display:grid;gap:2px}
+.car-slide figcaption strong{font-family:var(--font-head);font-size:19px;font-weight:800}
+.car-slide figcaption span{color:var(--gold-2);font-size:14px;font-weight:600}
+.car-btn{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:44px;height:44px;
+  border-radius:50%;border:1px solid rgba(227,199,102,.65);cursor:pointer;
+  background:rgba(7,24,44,.78);color:#fff;display:flex;align-items:center;justify-content:center;
+  backdrop-filter:blur(6px);transition:background .2s ease,transform .2s ease}
+.car-btn:hover{background:rgba(201,162,39,.9);color:var(--navy)}
+.car-btn svg{width:21px;height:21px}
+.car-prev{inset-inline-start:14px}.car-next{inset-inline-end:14px}
+.car-dots{display:flex;justify-content:center;gap:8px;margin-top:18px}
+.car-dots button{width:9px;height:9px;border-radius:99px;border:none;padding:0;cursor:pointer;
+  background:rgba(127,143,163,.45);transition:all .3s ease}
+.car-dots button.active{width:30px;background:var(--gold)}
+html[data-theme="dark"] .car-dots button{background:rgba(255,255,255,.28)}
+html[data-theme="dark"] .car-dots button.active{background:var(--gold)}
+
+@media(max-width:860px){
+  .hero-v5 .container{padding-block:40px 92px}
+  .hero-v5 .hero-grid{grid-template-columns:1fr;grid-template-areas:"intro" "portrait" "body";
+    gap:30px;text-align:center}
+  .hero-intro,.hero-body{justify-self:center;max-width:560px}
+  .hero-v5 .hero-rule{margin-inline:auto}
+  .hero-v5 .hero-en,.hero-en-sub{text-align:center}
+  .hero-v5 h1{font-size:clamp(34px,9.5vw,44px)}
+  .hero-v5 .hero-portrait{max-width:min(72vw,292px)}
+  .hero-ring{inset:-11px;border-radius:160px 160px 26px 26px}
+  .hero-v5 .hero-portrait img{border-radius:150px 150px 22px 22px}
+  .hero-v5 .hero-portrait figcaption{margin:-26px 22px 0}
+  .hero-v5 .hero-tag{margin-inline:auto}
+  .hero-v5 .hero-actions{justify-content:center}
+  .hero-v5 .hero-creds{justify-content:center}
+}
+@media(max-width:640px){
+  .car-slide img{aspect-ratio:4/3.4}
+  .car-slide figcaption{padding:38px 18px 16px}
+  .car-slide figcaption strong{font-size:17px}
+  .car-btn{width:38px;height:38px}
+  .car-prev{inset-inline-start:9px}.car-next{inset-inline-end:9px}
+}
