@@ -481,3 +481,17 @@ html[data-theme="dark"] .wp-block-button.is-style-outline .wp-block-button__link
   background:rgba(255,255,255,.12);color:var(--gold-2)!important;border-color:var(--gold)}
 html[data-theme="dark"] .btn-gold,html[data-theme="dark"] .btn-navy{color:var(--navy)}
 html[data-theme="dark"] .btn-outline{color:#fff}
+
+/* Article covers & download (v4) */
+.article-cover{max-width:920px;margin:34px auto 0;padding:0 20px}
+.article-cover img{width:100%;border-radius:20px;border:1px solid rgba(201,162,39,.45);box-shadow:var(--shadow);display:block}
+.post-thumb{display:block;margin:-27px -25px 18px;overflow:hidden}
+.post-thumb img{width:100%;height:190px;object-fit:cover;display:block;transition:transform .35s ease}
+.post-card:hover .post-thumb img{transform:scale(1.05)}
+.download-box{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:36px 0 8px;padding:24px 26px;border-radius:20px;background:linear-gradient(135deg,var(--navy-deep),var(--navy-3));border:1px solid rgba(227,199,102,.5);color:#fff}
+.download-box svg{width:42px;height:42px;color:var(--gold-2);flex:none}
+.download-box strong{font-size:19px}
+.download-box p{margin:4px 0 0;color:#D7E2F2;font-size:15px}
+.download-box div{flex:1;min-width:220px}
+.download-btn{background:linear-gradient(135deg,var(--gold),var(--gold-2));color:#14263F!important;font-weight:900;padding:13px 24px;border-radius:999px;text-decoration:none;white-space:nowrap}
+.download-btn:hover{filter:brightness(1.07)}
